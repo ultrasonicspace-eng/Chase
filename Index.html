@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHASE | Customer Workspace</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f9;color:#17243a;font-family:Arial,sans-serif}
+.notice{background:#fff1c2;color:#654d00;text-align:center;padding:9px;font-size:11px;font-weight:bold}
+header{background:#092c68;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:24px;font-weight:900;letter-spacing:3px}
+main{max-width:1150px;margin:30px auto;padding:15px}
+.panel{background:white;border:1px solid #d5e0ef;border-radius:12px;padding:20px;box-shadow:0 3px 12px #102a5610}
+.login{max-width:420px;margin:60px auto}
+.eyebrow{color:#0755bd;font-size:11px;font-weight:bold;letter-spacing:2px}
+h1{font-size:26px;margin:8px 0}
+h2{font-size:19px}
+label{display:block;margin:14px 0 6px;font-size:13px;font-weight:bold}
+input,textarea{width:100%;padding:12px;border:1px solid #c6d3e5;border-radius:7px;font:inherit}
+button{background:#0755bd;color:white;border:0;padding:12px 15px;border-radius:7px;font-weight:bold;cursor:pointer}
+.secondary{background:#e5edfa;color:#092c68}
+.full{width:100%;margin-top:16px}
+.hidden{display:none!important}
+.muted{font-size:12px;color:#63738c}
+.message{padding:12px;background:#edf3fc;border-radius:8px;margin-top:12px;font-size:13px}
+.denied{background:#fff0ef;color:#a52820;border:1px solid #ffc9c5}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.menu-card{cursor:pointer;min-height:150px}
+.menu-card:hover{border-color:#0755bd}
+.menu-icon{font-size:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.lookup{max-width:550px;margin:30px auto}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:15px}
+.profile{display:flex;gap:13px;align-items:center}
+.avatar{width:105px;height:125px;background:#edf2f9;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:#63738c;font-size:12px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #d5e0ef;font-size:13px}
+.row span:first-child{color:#63738c}
+.balance{background:#092c68;color:white;padding:20px;border-radius:10px;margin:12px 0}
+.balance strong{display:block;font-size:32px;margin-top:8px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:12px;border-bottom:1px solid #d5e0ef;text-align:left;white-space:nowrap}
+th{background:#e8f0fc}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+@media(max-width:450px){.menu{gap:8px}.actions{grid-template-columns:1fr}main{padding:9px}}
+footer{text-align:center;padding:25px;font-size:11px;color:#63738c}
+</style>
+</head>
+
+<body>
+
+<div class="notice">WORKSPACE DATA</div>
+
+<header>
+<div class="brand">CHASE</div>
+<div>Customer Service Workspace</div>
+</header>
+
+<main>
+
+<!-- STAFF LOGIN -->
+<section id="login" class="panel login">
+<div class="eyebrow">STAFF ACCESS</div>
+<h1>Welcome, Staff</h1>
+<p class="muted">Sign in to access the workspace.</p>
+
+<form id="loginForm">
+<label>Username</label>
+<input id="username" required>
+
+<label>Password</label>
+<input id="password" type="password" required>
+
+<button class="full">Sign in</button>
+</form>
+
+<div id="loginMessage" class="message hidden"></div>
+<p class="muted">Training login: staff / changeme</p>
+</section>
+
+
+<!-- STAFF DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+<div class="top">
+<div>
+<div class="eyebrow">STAFF WORKSPACE</div>
+<h1>Dashboard</h1>
+<p class="muted">Select a service department.</p>
+</div>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<div class="menu">
+
+<div class="panel menu-card" onclick="openLookup()">
+<div class="menu-icon">👤</div>
+<h2>Client Account</h2>
+<p class="muted">Search for customer record.</p>
+</div>
+
+<div class="panel menu-card" onclick="openSupport()">
+<div class="menu-icon">🎧</div>
+<h2>Support System</h2>
+<p class="muted">Open support notes.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- CLIENT LOOKUP -->
+<section id="lookup" class="panel lookup hidden">
+
+<div class="top">
+<div>
+<div class="eyebrow">CLIENT ACCOUNT</div>
+<h1>Customer lookup</h1>
+</div>
+<button class="secondary" onclick="showPage('dashboard')">Back</button>
+</div>
+
+<form id="lookupForm">
+<label>Client account number</label>
+<input id="accountInput" inputmode="numeric" placeholder="Enter account number" required>
+<button class="full">Search customer</button>
+</form>
+
+<div id="lookupMessage" class="message hidden"></div>
+</section>
+
+
+<!-- CUSTOMER PROFILE -->
+<section id="customer" class="hidden">
+
+<div class="top">
+<div>
+<div class="eyebrow">CUSTOMER RECORD</div>
+<h1>Customer information</h1>
+</div>
+<button class="secondary" onclick="showPage('dashboard')">Dashboard</button>
+</div>
+
+<div class="layout">
+
+<aside class="panel">
+<h2>Customer profile</h2>
+
+<div class="profile">
+<div class="avatar" id="avatar">PHOTO</div>
+<strong id="displayName">Sample Customer</strong>
+</div>
+
+<label>Profile photograph</label>
+<input type="file" id="photoInput" accept="image/*">
+<p class="muted">Selected images are saved locally in this browser.</p>
+
+<label>Customer name</label>
+<input id="customerName">
+
+<label>Address</label>
+<textarea id="address" rows="3"></textarea>
+
+<label>Contact phone</label>
+<input id="phone">
+
+<label>Record category</label>
+<input id="accountType">
+
+<button class="full" onclick="saveProfile()">Save profile</button>
+</aside>
+
+<section>
+
+<div class="panel">
+<h2>Account summary</h2>
+
+<div class="row">
+<span>Client account number</span>
+<strong>120456873321</strong>
+</div>
+
+<div class="balance">
+<small>Illustrative balance — simulated</small>
+<strong id="displayBalance">$0.00</strong>
+</div>
+
+<label>Edit illustrative balance (USD)</label>
+<input id="balanceInput" type="number" min="0" step="0.01">
+
+<div class="row">
+<span>Record status</span>
+<strong>Active sample</strong>
+</div>
+
+<div class="row">
+<span>Financial connection</span>
+<strong>Not connected</strong>
+</div>
+
+<div class="actions">
+<button onclick="transferDenied()">Make Transfer</button>
+<button class="secondary" onclick="showNotice('Statement preview selected.')">Statement</button>
+<button class="secondary" onclick="showNotice('Account management selected.')">Manage</button>
+</div>
+
+<div id="actionMessage" class="message hidden"></div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h2>Recent Activity</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Activity</th><th>Reference</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr><td>06 Dec 2026</td><td>service enquiry</td><td>CHS-001</td><td>Example</td></tr>
+<tr><td>06 Dec 2026</td><td>Profile review</td><td>CHS-002</td><td>Example</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</section>
+</div>
+</section>
+
+
+<!-- SUPPORT SYSTEM -->
+<section id="support" class="panel hidden">
+<div class="top">
+<h1>Support System</h1>
+<button class="secondary" onclick="showPage('dashboard')">Back</button>
+</div>
+
+<label>Support notes</label>
+<textarea id="supportNotes" rows="7"></textarea>
+<button class="full" onclick="saveSupport()">Save notes</button>
+<div id="supportMessage" class="message hidden"></div>
+</section>
+
+</main>
+
+<footer>CHASE ·live banking services</footer>
+
+<script>
+const USERNAME="staff";
+const PASSWORD="changeme";
+const CLIENT_NUMBER="120456873321";
+const DATA_KEY="chase_training_profile";
+const SUPPORT_KEY="chase_training_notes";
+
+const $=id=>document.getElementById(id);
+const pages=["login","dashboard","lookup","customer","support"];
+
+let profile={
+ name:"Customer",
+ address:"",
+ phone:"",
+ type:"customer profile",
+ balance:"0.00",
+ photo:""
+};
+
+function showPage(page){
+ pages.forEach(id=>$(id).classList.add("hidden"));
+ $(page).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+$("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if($("username").value===USERNAME &&
+    $("password").value===PASSWORD){
+   $("loginMessage").classList.add("hidden");
+   showPage("dashboard");
+ }else{
+   $("loginMessage").textContent="Incorrect login details.";
+   $("loginMessage").classList.remove("hidden");
+ }
+});
+
+function logout(){
+ $("loginForm").reset();
+ showPage("login");
+}
+
+function openLookup(){
+ $("accountInput").value="";
+ $("lookupMessage").classList.add("hidden");
+ showPage("lookup");
+}
+
+$("lookupForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if($("accountInput").value.trim()===CLIENT_NUMBER){
+   loadProfile();
+   showPage("customer");
+ }else{
+   $("lookupMessage").textContent="No matching sample customer record found.";
+   $("lookupMessage").classList.remove("hidden");
+ }
+});
+
+function loadProfile(){
+ try{
+  const saved=localStorage.getItem(DATA_KEY);
+  if(saved) profile={...profile,...JSON.parse(saved)};
+ }catch(e){}
+ renderProfile();
+}
+
+function renderProfile(){
+ $("customerName").value=profile.name;
+ $("address").value=profile.address;
+ $("phone").value=profile.phone;
+ $("accountType").value=profile.type;
+ $("balanceInput").value=profile.balance;
+ $("displayName").textContent=profile.name;
+
+ $("displayBalance").textContent="$"+
+ Number(profile.balance||0).toLocaleString("en-US",{
+ minimumFractionDigits:2,maximumFractionDigits:2
+ });
+
+ if(profile.photo){
+  $("avatar").innerHTML="";
+  const img=document.createElement("img");
+  img.src=profile.photo;
+  img.alt="Sample customer photograph";
+  $("avatar").appendChild(img);
+ }else{
+  $("avatar").textContent="PHOTO";
+ }
+}
+
+function saveProfile(){
+ profile.name=$("customerName").value.trim()||"Customer";
+ profile.address=$("address").value.trim();
+ profile.phone=$("phone").value.trim();
+ profile.type=$("accountType").value.trim();
+ profile.balance=$("balanceInput").value||"0.00";
+
+ try{
+  localStorage.setItem(DATA_KEY,JSON.stringify(profile));
+  renderProfile();
+  alert("Sample profile saved.");
+ }catch(e){
+  alert("Unable to save. Try a smaller photograph.");
+ }
+}
+
+$("photoInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Choose an image file.");
+  return;
+ }
+
+ if(file.size>8*1024*1024){
+  alert("Choose an image smaller than 8 MB.");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=ev=>{
+  const img=new Image();
+
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   const max=500;
+   let w=img.width,h=img.height;
+
+   if(w>h&&w>max){h=h*max/w;w=max;}
+   else if(h>max){w=w*max/h;h=max;}
+
+   canvas.width=w;
+   canvas.height=h;
+   canvas.getContext("2d").drawImage(img,0,0,w,h);
+
+   profile.photo=canvas.toDataURL("image/jpeg",0.75);
+
+   try{
+    localStorage.setItem(DATA_KEY,JSON.stringify(profile));
+    renderProfile();
+    alert("Photo saved locally.");
+   }catch(error){
+    alert("Photo could not be saved. Try a smaller image.");
+   }
+  };
+
+  img.src=ev.target.result;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+function transferDenied(){
+ const box=$("actionMessage");
+ box.textContent="ACCESS DENIED — Transfers are disabled.";
+ box.classList.remove("hidden");
+ box.style.background="#fff0ef";
+ box.style.color="#a52820";
+}
+
+function showNotice(message){
+ const box=$("actionMessage");
+ box.textContent=message;
+ box.classList.remove("hidden");
+ box.style.background="#edf3fc";
+ box.style.color="#17243a";
+}
+
+function openSupport(){
+ $("supportNotes").value=localStorage.getItem(SUPPORT_KEY)||"";
+ showPage("support");
+}
+
+function saveSupport(){
+ try{
+  localStorage.setItem(SUPPORT_KEY,$("supportNotes").value);
+  $("supportMessage").textContent="Notes saved locally.";
+  $("supportMessage").classList.remove("hidden");
+ }catch(e){
+  alert("Unable to save notes.");
+ }
+}
+</script>
+
+</body>
+</html>
