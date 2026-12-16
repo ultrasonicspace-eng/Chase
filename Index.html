@@ -1,251 +1,660 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chase | Customer Service Workspace</title>
+<title>Northstar | Customer Service Workspace</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#edf2f9;color:#17243a;font-family:Arial,sans-serif}
-header{background:#092c68;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:24px;font-weight:900;letter-spacing:2px}
-main{max-width:1150px;margin:30px auto;padding:15px}
-.panel{background:white;border:1px solid #d5e0ef;border-radius:12px;padding:20px;box-shadow:0 3px 12px #102a5610}
-.login{max-width:420px;margin:60px auto}
-.eyebrow{color:#0755bd;font-size:11px;font-weight:bold;letter-spacing:2px}
+
+body{
+  margin:0;
+  background:#edf2f9;
+  color:#17243a;
+  font-family:Arial,sans-serif
+}
+
+header{
+  background:#092c68;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px
+}
+
+.brand{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px
+}
+
+main{
+  max-width:1150px;
+  margin:30px auto;
+  padding:15px
+}
+
+.panel{
+  background:white;
+  border:1px solid #d5e0ef;
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 3px 12px #102a5610
+}
+
+.login{
+  max-width:420px;
+  margin:60px auto
+}
+
+.eyebrow{
+  color:#0755bd;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px
+}
+
 h1{font-size:26px;margin:8px 0}
 h2{font-size:19px}
-label{display:block;margin:14px 0 6px;font-size:13px;font-weight:bold}
-input,textarea{width:100%;padding:12px;border:1px solid #c6d3e5;border-radius:7px;font:inherit}
-button{background:#0755bd;color:white;border:0;padding:12px 15px;border-radius:7px;font-weight:bold;cursor:pointer}
-.secondary{background:#e5edfa;color:#092c68}
-.full{width:100%;margin-top:16px}
+
+label{
+  display:block;
+  margin:14px 0 6px;
+  font-size:13px;
+  font-weight:bold
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #c6d3e5;
+  border-radius:7px;
+  font:inherit
+}
+
+button{
+  background:#0755bd;
+  color:white;
+  border:0;
+  padding:12px 15px;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer
+}
+
+button:hover{filter:brightness(.94)}
+
+.secondary{
+  background:#e5edfa;
+  color:#092c68
+}
+
+.full{
+  width:100%;
+  margin-top:16px
+}
+
 .hidden{display:none!important}
-.muted{font-size:12px;color:#63738c}
-.message{padding:12px;background:#edf3fc;border-radius:8px;margin-top:12px;font-size:13px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.menu-card{cursor:pointer;min-height:150px;transition:border-color .15s}
+
+.muted{
+  font-size:12px;
+  color:#63738c
+}
+
+.message{
+  padding:12px;
+  background:#edf3fc;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:13px
+}
+
+.notice{
+  background:#edf3fc;
+  border:1px solid #cbdcf5;
+  padding:11px;
+  border-radius:7px;
+  font-size:11px;
+  color:#405779;
+  margin-top:15px
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px
+}
+
+.menu-card{
+  cursor:pointer;
+  min-height:150px;
+  transition:border-color .15s
+}
+
 .menu-card:hover{border-color:#0755bd}
-.menu-card.disabled{opacity:.55;cursor:not-allowed}
+
+.menu-card.disabled{
+  opacity:.55;
+  cursor:not-allowed
+}
+
 .menu-card.disabled:hover{border-color:#d5e0ef}
+
 .menu-icon{font-size:30px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
-.lookup{max-width:550px;margin:30px auto}
-.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:15px}
-.profile{display:flex;gap:13px;align-items:center}
-.avatar{width:105px;height:125px;background:#edf2f9;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:#63738c;font-size:12px}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #d5e0ef;font-size:13px}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px
+}
+
+.lookup{
+  max-width:550px;
+  margin:30px auto
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:15px
+}
+
+.profile{
+  display:flex;
+  gap:13px;
+  align-items:center
+}
+
+.avatar{
+  width:105px;
+  height:125px;
+  background:#edf2f9;
+  border-radius:8px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  color:#63738c;
+  font-size:12px
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid #d5e0ef;
+  font-size:13px
+}
+
 .row span:first-child{color:#63738c}
-.balance{background:#092c68;color:white;padding:20px;border-radius:10px;margin:12px 0}
-.balance strong{display:block;font-size:32px;margin-top:8px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+
+.balance{
+  background:#092c68;
+  color:white;
+  padding:20px;
+  border-radius:10px;
+  margin:12px 0
+}
+
+.balance strong{
+  display:block;
+  font-size:32px;
+  margin-top:8px
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:15px
+}
+
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:12px;border-bottom:1px solid #d5e0ef;text-align:left;white-space:nowrap}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #d5e0ef;
+  text-align:left;
+  white-space:nowrap
+}
+
 th{background:#e8f0fc}
-.staff-badge{font-size:12px;background:#e5edfa;color:#092c68;padding:6px 10px;border-radius:6px}
-@media(max-width:900px){.menu{grid-template-columns:1fr}}
-@media(max-width:750px){.layout{grid-template-columns:1fr}}
-@media(max-width:450px){.menu{gap:8px}.actions{grid-template-columns:1fr}main{padding:9px}}
-footer{text-align:center;padding:25px;font-size:11px;color:#63738c}
+
+.staff-badge{
+  font-size:12px;
+  background:#e5edfa;
+  color:#092c68;
+  padding:6px 10px;
+  border-radius:6px
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  font-size:11px;
+  color:#63738c
+}
+
+@media(max-width:900px){
+  .menu{grid-template-columns:1fr}
+}
+
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+}
+
+@media(max-width:450px){
+  .actions{grid-template-columns:1fr}
+  main{padding:9px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="brand">CHASE</div>
+  <div class="brand">NORTHSTAR</div>
   <div>Customer Service Workspace</div>
 </header>
 
 <main>
 
 <!-- STAFF LOGIN -->
+
 <section id="login" class="panel login">
+
   <div class="eyebrow">STAFF ACCESS</div>
+
   <h1>Welcome, Staff</h1>
-  <p class="muted">Sign in to access the Chase customer service workspace.</p>
+
+  <p class="muted">
+    Sign in to access the customer service workspace.
+  </p>
 
   <form id="loginForm">
-    <label>Username</label>
+
+    <label for="username">Username</label>
     <input id="username" required autocomplete="username">
 
-    <label>Password</label>
-    <input id="password" type="password" required autocomplete="current-password">
+    <label for="password">Password</label>
+    <input id="password" type="password"
+    required autocomplete="current-password">
 
     <button class="full" type="submit">Sign in</button>
+
   </form>
 
   <div id="loginMessage" class="message hidden"></div>
-  <p class="muted">Demo login: staff / changeme</p>
+
+  <div class="notice">
+    Fictional training workspace. This application does not
+    connect to a bank or process financial transactions.
+  </div>
+
 </section>
 
 
 <!-- STAFF DASHBOARD -->
+
 <section id="dashboard" class="hidden">
+
   <div class="top">
+
     <div>
       <div class="eyebrow">STAFF WORKSPACE</div>
       <h1>Dashboard</h1>
-      <p class="muted">Logged in as <strong>Peter Sanchez</strong> · Select a service option.</p>
+
+      <p class="muted">
+        Logged in as <strong>Peter Sanchez</strong>
+        · Select a service option.
+      </p>
     </div>
-    <div style="display:flex;gap:10px;align-items:center">
-      <span class="staff-badge">Staff: Peter Sanchez</span>
-      <button class="secondary" type="button" onclick="logout()">Logout</button>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+
+      <span class="staff-badge">
+        Staff: Peter Sanchez
+      </span>
+
+      <button class="secondary"
+      type="button" onclick="logout()">
+        Logout
+      </button>
+
     </div>
+
   </div>
 
   <div class="menu">
+
     <div class="panel menu-card" onclick="openLookup()">
+
       <div class="menu-icon">👤</div>
+
       <h2>Customers Data</h2>
-      <p class="muted">Search and view customer account information.</p>
+
+      <p class="muted">
+        Search and view customer profile information.
+      </p>
+
     </div>
 
-    <div class="panel menu-card disabled" onclick="showComingSoon('Complaint Resolution')">
+    <div class="panel menu-card disabled"
+    onclick="showComingSoon('Complaint Resolution')">
+
       <div class="menu-icon">🎧</div>
+
       <h2>Complaint Resolution</h2>
-      <p class="muted">Handle and track customer complaints.</p>
+
+      <p class="muted">
+        Handle and track customer complaints.
+      </p>
+
     </div>
 
-    <div class="panel menu-card disabled" onclick="showComingSoon('Assessment Roll Review')">
+    <div class="panel menu-card disabled"
+    onclick="showComingSoon('Assessment Roll Review')">
+
       <div class="menu-icon">📋</div>
+
       <h2>Assessment Roll Review</h2>
-      <p class="muted">Review assessment and roll records.</p>
+
+      <p class="muted">
+        Review assessment and roll records.
+      </p>
+
     </div>
+
   </div>
 
-  <div id="dashboardMessage" class="message hidden" style="margin-top:20px"></div>
+  <div id="dashboardMessage"
+  class="message hidden" style="margin-top:20px"></div>
+
 </section>
 
 
-<!-- CLIENT LOOKUP -->
+<!-- CUSTOMER LOOKUP -->
+
 <section id="lookup" class="panel lookup hidden">
+
   <div class="top">
+
     <div>
       <div class="eyebrow">CUSTOMERS DATA</div>
       <h1>Customer lookup</h1>
     </div>
-    <button class="secondary" type="button" onclick="showPage('dashboard')">Back</button>
+
+    <button class="secondary"
+    type="button" onclick="showPage('dashboard')">
+      Back
+    </button>
+
   </div>
 
   <form id="lookupForm">
-    <label>Customer account number</label>
-    <input id="accountInput" inputmode="numeric" placeholder="Enter account number" required>
-    <button class="full" type="submit">Search customer</button>
+
+    <label for="accountInput">
+      Customer record number
+    </label>
+
+    <input
+      id="accountInput"
+      inputmode="numeric"
+      placeholder="Enter record number"
+      required
+    >
+
+    <button class="full" type="submit">
+      Search customer
+    </button>
+
   </form>
 
   <div id="lookupMessage" class="message hidden"></div>
+
 </section>
 
 
 <!-- CUSTOMER PROFILE -->
+
 <section id="customer" class="hidden">
+
   <div class="top">
+
     <div>
       <div class="eyebrow">CUSTOMER RECORD</div>
       <h1>Customer information</h1>
     </div>
-    <button class="secondary" type="button" onclick="showPage('dashboard')">Dashboard</button>
+
+    <button class="secondary"
+    type="button" onclick="showPage('dashboard')">
+      Dashboard
+    </button>
+
   </div>
 
   <div class="layout">
+
+    <!-- PROFILE -->
+
     <aside class="panel">
+
       <h2>Customer profile</h2>
 
       <div class="profile">
-        <div class="avatar" id="avatar">PHOTO</div>
-        <strong id="displayName">Sample Customer</strong>
+
+        <div class="avatar" id="avatar">
+          PHOTO
+        </div>
+
+        <strong id="displayName">
+          Sample Customer
+        </strong>
+
       </div>
 
-      <label>Profile photograph</label>
-      <input type="file" id="photoInput" accept="image/*">
-      <p class="muted">Selected images are saved in this browser session.</p>
+      <label for="photoInput">
+        Profile photograph
+      </label>
 
-      <label>Customer name</label>
+      <input
+        type="file"
+        id="photoInput"
+        accept="image/*"
+      >
+
+      <p class="muted">
+        Images are stored locally in this browser.
+      </p>
+
+      <label for="customerName">Customer name</label>
       <input id="customerName">
 
-      <label>Address</label>
+      <label for="address">Address</label>
       <textarea id="address" rows="3"></textarea>
 
-      <label>Contact phone</label>
+      <label for="phone">Contact phone</label>
       <input id="phone">
 
-      <label>Account type</label>
+      <label for="accountType">Account type</label>
       <input id="accountType">
 
-      <button class="full" type="button" onclick="saveProfile()">Save profile</button>
+      <button class="full"
+      type="button" onclick="saveProfile()">
+        Save profile
+      </button>
+
+      <div id="profileMessage" class="message hidden"></div>
+
     </aside>
 
+
+    <!-- ACCOUNT SUMMARY -->
+
     <section>
+
       <div class="panel">
+
         <h2>Account summary</h2>
 
         <div class="row">
-          <span>Customer account number</span>
+          <span>Customer record number</span>
           <strong>120456873321</strong>
         </div>
 
         <div class="balance">
-          <small>Available balance</small>
-          <strong id="displayBalance">$0.00</strong>
+
+          <small>Displayed balance</small>
+
+          <strong id="displayBalance">
+            $0.00
+          </strong>
+
         </div>
 
-        <label>Update balance (USD)</label>
-        <input id="balanceInput" type="number" min="0" step="0.01">
+        <label for="balanceInput">
+          Update displayed balance (USD)
+        </label>
+
+        <input
+          id="balanceInput"
+          type="number"
+          min="0"
+          step="0.01"
+        >
 
         <div class="row">
-          <span>Account status</span>
+          <span>Record status</span>
           <strong>Active</strong>
         </div>
 
         <div class="row">
-          <span>Staff access</span>
+          <span>Staff permissions</span>
           <strong>View only · Transfers restricted</strong>
         </div>
 
         <div class="actions">
-          <button type="button" onclick="transferDenied()">Make Transfer</button>
-          <button class="secondary" type="button" onclick="showNotice('Statement preview selected.')">Statement</button>
-          <button class="secondary" type="button" onclick="showNotice('Account management selected.')">Manage</button>
+
+          <button type="button" onclick="transferDenied()">
+            Make Transfer
+          </button>
+
+          <button class="secondary"
+          type="button"
+          onclick="showNotice('Statement preview selected.')">
+            Statement
+          </button>
+
+          <button class="secondary"
+          type="button"
+          onclick="showNotice('Account management selected.')">
+            Manage
+          </button>
+
         </div>
 
         <div id="actionMessage" class="message hidden"></div>
+
       </div>
 
+
+      <!-- RECENT ACTIVITY -->
+
       <div class="panel" style="margin-top:15px">
+
         <h2>Recent Activity</h2>
+
         <div class="tablewrap">
+
           <table>
+
             <thead>
-              <tr><th>Date</th><th>Activity</th><th>Reference</th><th>Status</th></tr>
+              <tr>
+                <th>Date</th>
+                <th>Activity</th>
+                <th>Reference</th>
+                <th>Status</th>
+              </tr>
             </thead>
+
             <tbody>
-              <tr><td>06 Dec 2026</td><td>Service enquiry</td><td>CHS-001</td><td>Completed</td></tr>
-              <tr><td>06 Dec 2026</td><td>Profile review</td><td>CHS-002</td><td>Completed</td></tr>
+
+              <tr>
+                <td>06 Dec 2026</td>
+                <td>Service enquiry</td>
+                <td>NS-001</td>
+                <td>Completed</td>
+              </tr>
+
+              <tr>
+                <td>06 Dec 2026</td>
+                <td>Profile review</td>
+                <td>NS-002</td>
+                <td>Completed</td>
+              </tr>
+
             </tbody>
+
           </table>
+
         </div>
+
       </div>
+
     </section>
+
   </div>
+
 </section>
 
 </main>
 
-<footer>Chase · Customer Service Workspace</footer>
+<footer>
+  Northstar · Customer Service Workspace · Fictional training project
+</footer>
+
 
 <script>
+
+// LOGIN SETTINGS
+
 const USERNAME = "staff";
 const PASSWORD = "changeme";
+
 const CLIENT_NUMBER = "120456873321";
-const DATA_KEY = "chase_staff_profile";
-const STAFF_NAME = "Peter Sanchez";
+
+const DATA_KEY = "northstar_staff_profile";
 
 const $ = id => document.getElementById(id);
-const pages = ["login", "dashboard", "lookup", "customer"];
+
+const pages = [
+  "login",
+  "dashboard",
+  "lookup",
+  "customer"
+];
+
+
+// CUSTOMER PROFILE DATA
 
 let profile = {
   name: "Sample Customer",
@@ -256,157 +665,386 @@ let profile = {
   photo: ""
 };
 
+
+// PAGE NAVIGATION
+
 function showPage(page) {
-  pages.forEach(id => $(id).classList.add("hidden"));
+
+  pages.forEach(id => {
+    $(id).classList.add("hidden");
+  });
+
   $(page).classList.remove("hidden");
+
   window.scrollTo(0, 0);
 }
 
-$("loginForm").addEventListener("submit", e => {
+
+// LOGIN
+
+$("loginForm").addEventListener("submit", function(e) {
+
   e.preventDefault();
-  if ($("username").value === USERNAME && $("password").value === PASSWORD) {
+
+  const username = $("username").value.trim();
+  const password = $("password").value;
+
+  if (username === USERNAME && password === PASSWORD) {
+
     $("loginMessage").classList.add("hidden");
+
     showPage("dashboard");
+
   } else {
-    $("loginMessage").textContent = "Incorrect login details.";
+
+    $("loginMessage").textContent =
+      "Incorrect username or password.";
+
     $("loginMessage").classList.remove("hidden");
+
   }
+
 });
+
+
+// LOGOUT
 
 function logout() {
+
   $("loginForm").reset();
+
+  $("dashboardMessage").classList.add("hidden");
+
+  $("actionMessage").classList.add("hidden");
+
   showPage("login");
+
 }
+
+
+// CUSTOMER LOOKUP
 
 function openLookup() {
+
   $("accountInput").value = "";
+
   $("lookupMessage").classList.add("hidden");
+
   showPage("lookup");
+
 }
+
+
+// COMING SOON
 
 function showComingSoon(name) {
+
   const box = $("dashboardMessage");
-  box.textContent = name + " is not available for your access level.";
+
+  box.textContent =
+    name + " is not available for this workspace.";
+
   box.classList.remove("hidden");
-  box.style.background = "#fff0ef";
-  box.style.color = "#a52820";
+
 }
 
-$("lookupForm").addEventListener("submit", e => {
+
+// SEARCH CUSTOMER
+
+$("lookupForm").addEventListener("submit", function(e) {
+
   e.preventDefault();
-  if ($("accountInput").value.trim() === CLIENT_NUMBER) {
+
+  const enteredNumber = $("accountInput").value.trim();
+
+  if (enteredNumber === CLIENT_NUMBER) {
+
     loadProfile();
+
     showPage("customer");
+
   } else {
-    $("lookupMessage").textContent = "No matching customer record found.";
+
+    $("lookupMessage").textContent =
+      "No matching customer record found.";
+
     $("lookupMessage").classList.remove("hidden");
+
   }
+
 });
 
+
+// LOAD SAVED PROFILE
+
 function loadProfile() {
+
   try {
+
     const saved = localStorage.getItem(DATA_KEY);
-    if (saved) profile = { ...profile, ...JSON.parse(saved) };
-  } catch (e) {}
+
+    if (saved) {
+
+      profile = {
+        ...profile,
+        ...JSON.parse(saved)
+      };
+
+    }
+
+  } catch(error) {
+
+    console.error("Profile loading error:", error);
+
+  }
+
   renderProfile();
+
 }
+
+
+// DISPLAY PROFILE
 
 function renderProfile() {
+
   $("customerName").value = profile.name;
+
   $("address").value = profile.address;
+
   $("phone").value = profile.phone;
+
   $("accountType").value = profile.type;
+
   $("balanceInput").value = profile.balance;
+
   $("displayName").textContent = profile.name;
 
-  \( ("displayBalance").textContent = " \)" +
-    Number(profile.balance || 0).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
+  $("displayBalance").textContent =
+    "$" + Number(profile.balance || 0).toLocaleString(
+      "en-US",
+      {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }
+    );
+
+
+  // DISPLAY CUSTOMER PHOTOGRAPH
 
   if (profile.photo) {
+
     $("avatar").innerHTML = "";
+
     const img = document.createElement("img");
+
     img.src = profile.photo;
-    img.alt = "Customer photograph";
+
+    img.alt = "Profile photograph";
+
     $("avatar").appendChild(img);
+
   } else {
+
     $("avatar").textContent = "PHOTO";
+
   }
+
 }
+
+
+// SAVE CUSTOMER PROFILE
 
 function saveProfile() {
-  profile.name = $("customerName").value.trim() || "Sample Customer";
-  profile.address = $("address").value.trim();
-  profile.phone = $("phone").value.trim();
-  profile.type = $("accountType").value.trim();
-  profile.balance = $("balanceInput").value || "0.00";
+
+  const balance = Number($("balanceInput").value);
+
+  if (!Number.isFinite(balance) || balance < 0) {
+
+    alert("Enter a valid balance.");
+
+    return;
+
+  }
+
+  profile.name =
+    $("customerName").value.trim() || "Sample Customer";
+
+  profile.address =
+    $("address").value.trim();
+
+  profile.phone =
+    $("phone").value.trim();
+
+  profile.type =
+    $("accountType").value.trim();
+
+  profile.balance =
+    balance.toFixed(2);
 
   try {
-    localStorage.setItem(DATA_KEY, JSON.stringify(profile));
+
+    localStorage.setItem(
+      DATA_KEY,
+      JSON.stringify(profile)
+    );
+
     renderProfile();
-    alert("Profile saved.");
-  } catch (e) {
-    alert("Unable to save. Try a smaller photograph.");
+
+    $("profileMessage").textContent =
+      "Profile saved successfully in this browser.";
+
+    $("profileMessage").classList.remove("hidden");
+
+  } catch(error) {
+
+    alert("Unable to save profile. Try a smaller photograph.");
+
   }
+
 }
 
-$("photoInput").addEventListener("change", e => {
+
+// CUSTOMER PHOTOGRAPH UPLOAD
+
+$("photoInput").addEventListener("change", function(e) {
+
   const file = e.target.files[0];
+
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    alert("Choose an image file.");
+
+    alert("Please choose an image file.");
+
+    e.target.value = "";
+
     return;
+
   }
+
   if (file.size > 8 * 1024 * 1024) {
+
     alert("Choose an image smaller than 8 MB.");
+
+    e.target.value = "";
+
     return;
+
   }
 
   const reader = new FileReader();
-  reader.onload = ev => {
+
+  reader.onload = function(ev) {
+
     const img = new Image();
-    img.onload = () => {
+
+    img.onload = function() {
+
       const canvas = document.createElement("canvas");
+
       const max = 500;
-      let w = img.width, h = img.height;
-      if (w > h && w > max) { h = h * max / w; w = max; }
-      else if (h > max) { w = w * max / h; h = max; }
+
+      let w = img.width;
+      let h = img.height;
+
+      if (w > h && w > max) {
+
+        h = h * max / w;
+        w = max;
+
+      } else if (h > max) {
+
+        w = w * max / h;
+        h = max;
+
+      }
+
       canvas.width = w;
       canvas.height = h;
-      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-      profile.photo = canvas.toDataURL("image/jpeg", 0.75);
+
+      const context = canvas.getContext("2d");
+
+      context.drawImage(img, 0, 0, w, h);
+
+      profile.photo =
+        canvas.toDataURL("image/jpeg", 0.75);
+
       try {
-        localStorage.setItem(DATA_KEY, JSON.stringify(profile));
+
+        localStorage.setItem(
+          DATA_KEY,
+          JSON.stringify(profile)
+        );
+
         renderProfile();
-        alert("Photo saved.");
-      } catch (error) {
-        alert("Photo could not be saved. Try a smaller image.");
+
+        alert("Photograph saved successfully.");
+
+      } catch(error) {
+
+        alert("Photograph could not be saved. Try a smaller image.");
+
       }
+
     };
+
+    img.onerror = function() {
+
+      alert("Unable to read this image.");
+
+    };
+
     img.src = ev.target.result;
+
   };
+
+  reader.onerror = function() {
+
+    alert("Unable to upload this image.");
+
+  };
+
   reader.readAsDataURL(file);
+
 });
 
+
+// TRANSFER RESTRICTION
+
 function transferDenied() {
+
   const box = $("actionMessage");
-  box.textContent = "ACCESS DENIED — Staff member Peter Sanchez is not authorized to transfer or withdraw funds.";
+
+  box.textContent =
+    "ACCESS DENIED — Staff member Peter Sanchez is not authorized to perform transfers or withdrawals.";
+
   box.classList.remove("hidden");
+
   box.style.background = "#fff0ef";
+
   box.style.color = "#a52820";
+
 }
 
+
+// GENERAL NOTIFICATIONS
+
 function showNotice(message) {
+
   const box = $("actionMessage");
+
   box.textContent = message;
+
   box.classList.remove("hidden");
+
   box.style.background = "#edf3fc";
+
   box.style.color = "#17243a";
+
 }
+
 </script>
 
 </body>
 </html>
+  
